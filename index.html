@@ -543,7 +543,7 @@ function isOT(r){return !!(r&&r.ot);}
 
 /* ---------- picks ---------- */
 function hasPicks(pid){var p=DATA.picks[pid];return !!(p&&p['11']);}
-function reveal(){return PEEK||Date.now()>=LOCK;}
+function reveal(){return true;}
 function pPick(pid,n){var p=DATA.picks[pid];return p?p[String(n)]:null;}
 function pPart(pid,n){var f=FX[n];return [f.a||pPick(pid,f.fa), f.b||pPick(pid,f.fb)];}
 function playersWithPicks(){return DATA.players.filter(function(p){return hasPicks(p.id);});}
