@@ -295,8 +295,8 @@ body:not(.nav-open) .sidebar{display:none}
 .dbchamp.ok{background:linear-gradient(135deg,var(--green),#39c07b);color:#fff}
 .dbchamp.no{background:linear-gradient(135deg,var(--red),#ff7a72);color:#fff}
 .scrollhint{font-size:11.5px;color:var(--muted);margin:10px 2px 6px;font-weight:600}
-.tbline{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;box-shadow:var(--shadow);display:flex;justify-content:space-between;font-size:13.5px}
-.tbline span{color:var(--muted)}
+.bk .mwrap{position:relative;width:100%}
+.bk .mnote{position:absolute;left:5px;top:calc(100% + 12px);font-size:11px;color:var(--muted);white-space:nowrap}
 
 /* Person page */
 .phead{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:14px;margin:14px 0 6px;box-shadow:var(--shadow);border:1px solid rgba(221,176,90,.45)}
@@ -748,9 +748,10 @@ function renderMatch(n){
 }
 
 /* ---------- BRACKETS ---------- */
-function bracketHtml(cellFn){
-  function col(order,c,span){return order.map(function(n,i){var cls='m'+(c<4?' haspar':'')+(c>2?' haskid':'');
-    return '<div class="'+cls+'" style="grid-column:'+c+';grid-row:'+(i*span+1)+'/span '+span+'"><div class="mbox" data-match="'+n+'">'+cellFn(n)+'</div></div>';}).join('');}
+function bracketHtml(cellFn,noteFn){
+  function col(order,c,span){return order.map(function(n,i){var cls='m'+(c<4?' haspar':'')+(c>2?' haskid':''),note=noteFn?noteFn(n):'';
+    var box='<div class="mbox" data-match="'+n+'">'+cellFn(n)+'</div>';
+    return '<div class="'+cls+'" style="grid-column:'+c+';grid-row:'+(i*span+1)+'/span '+span+'">'+(note?'<div class="mwrap">'+box+'<div class="mnote">'+note+'</div></div>':box)+'</div>';}).join('');}
   return '<div class="bkwrap"><div style="width:max-content"><div class="bkhead"><div>First Round</div><div>Quarterfinals</div><div>Semifinals</div><div>Championship</div></div>'+
     '<div class="bk">'+col(BK.R1,1,2)+col(BK.QF,2,2)+col(BK.SF,3,4)+col(BK.FINAL,4,8)+'</div></div></div>';
 }
@@ -784,8 +785,8 @@ function renderPerson(pid){
   else{
     var champ=pPick(pid,11),cw=winnerOf(11),cls=cw?(cw===champ?' ok':' no'):(teamAlive(champ)?'':' no');
     h+='<div class="dbchamp'+cls+'"><div class="lbl">'+esc(p.name)+'’s champion'+(cw?(cw===champ?' · correct':''):(teamAlive(champ)?'':' · eliminated'))+'</div><div class="nm">'+lg(champ)+esc(champ)+'</div></div>';
-    h+='<div class="scrollhint">Swipe sideways to see every round</div>'+bracketHtml(personCell(pid));
-    var tot=finalTotal();h+='<div class="tbline"><span>Title game total points</span><b>'+esc(DATA.picks[pid].tb)+(tot!=null?' <span>· actual '+tot+'</span>':'')+'</b></div>';
+    var tot=finalTotal(),tbv=DATA.picks[pid].tb;
+    h+='<div class="scrollhint">Swipe sideways to see every round</div>'+bracketHtml(personCell(pid),function(n){return n===11?(esc(tbv)+' Points'+(tot!=null?' · actual '+tot:'')):'';});
   }
   host.innerHTML=h;
   var pj=document.getElementById('pjump');pj.innerHTML=DATA.players.map(function(x){return '<div class="ji'+(x.id===pid?' cur':'')+'" data-person="'+x.id+'"><img src="'+IMAGES.headshots[x.id]+'" alt=""><span>'+esc(x.name)+'</span></div>';}).join('');
