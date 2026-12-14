@@ -279,6 +279,8 @@ body:not(.nav-open) .sidebar{display:none}
 .bk .mrow .tn{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .bk .mrow .sc{font-weight:800;padding-left:4px}
 .bk .mrow.tbdrow{color:var(--muted);font-style:italic;font-size:10.5px}
+.bk .mrow.tbdrow .sl{font-style:normal;margin:0 -1px}
+.bk .mrow.tbdrow .lg{opacity:.85}
 .bk .mrow.pick{font-weight:800;background:var(--pick)}
 .bk .mrow.correct{font-weight:800;background:var(--good);color:var(--goodtx)}
 .bk .mrow.wrong{background:var(--bad);color:var(--badtx);text-decoration:line-through;opacity:.85}
@@ -760,7 +762,9 @@ function bracketHtml(cellFn,noteFn){
 function capOf(n){var f=FX[n];return f.round==='R1'?(shortDay(f.iso)+' '+shortTime(f.time)):f.bowl.replace('National Championship','Title game');}
 function actualCell(n){var t=teamsOf(n),w=winnerOf(n),l=LIVE[n];
   return '<div class="mcap">'+esc(capOf(n))+'</div>'+[0,1].map(function(side){var team=t[side];
-    if(!team)return '<div class="mrow tbdrow"><span class="tn">'+esc(slotLabel(n,side))+'</span></div>';
+    if(!team){var fn=side===0?FX[n].fa:FX[n].fb,ft=teamsOf(fn);
+      if(ft[0]&&ft[1])return '<div class="mrow tbdrow">'+lg(ft[0])+'<span class="sl">/</span>'+lg(ft[1])+'<span class="tn">Winner</span></div>';
+      return '<div class="mrow tbdrow"><span class="tn">'+esc(slotLabel(n,side))+'</span></div>';}
     var sc=scoreFor(n,side),c='mrow'+(w?(w===team?' won':' lost'):'');
     return '<div class="'+c+'">'+tl(team)+(sc!=null?'<span class="sc">'+sc+'</span>':'')+'</div>';}).join('');}
 function personCell(pid){return function(n){var part=pPart(pid,n),pick=pPick(pid,n),w=winnerOf(n);
