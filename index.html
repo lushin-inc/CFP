@@ -668,10 +668,10 @@ function leaderboardHtml(){
   return '<div class="lb">'+html+'</div>';
 }
 function nextGame(){var now=Date.now();return BYN.filter(function(f){return Date.parse(f.ko)>now;}).sort(function(a,b){return a.ko<b.ko?-1:1;})[0]||null;}
-function cdSegs(ms){var t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sec=t%60;
+function cdSegs(ms){var t=Math.max(0,Math.ceil(ms/60000)*60),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60);
   function seg(v,l){return '<div class="seg"><b>'+v+'</b><span>'+l+'</span></div>';}
   function p2(v){return (v<10?'0':'')+v;}
-  return (d>0?seg(d,d===1?'day':'days'):'')+seg(d>0?p2(h):h,'hrs')+seg(p2(m),'min')+seg(p2(sec),'sec');}
+  return (d>0?seg(d,d===1?'day':'days'):'')+seg(d>0?p2(h):h,'hrs')+seg(p2(m),'min');}
 function topCardHtml(ng){
   var h='<div class="pickcard">';
   if(ng){var t=teamsOf(ng.n);
